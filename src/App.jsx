@@ -1,41 +1,41 @@
-import { Routes, Route, Link } from 'react-router-dom'
+import { useEffect } from 'react'
+import { Routes, Route, useLocation, useNavigationType } from 'react-router-dom'
 import { Analytics } from '@vercel/analytics/react'
+import Menu from './components/Menu.jsx'
 import Home from './pages/Home.jsx'
 import Work from './pages/Work.jsx'
+import Project from './pages/Project.jsx'
 import Research from './pages/Research.jsx'
 import Blog from './pages/Blog.jsx'
+import BlogPost from './pages/BlogPost.jsx'
 import Contact from './pages/Contact.jsx'
-import './App.css'
+import NotFound from './pages/NotFound.jsx'
 
 function App() {
+  const { pathname, hash } = useLocation()
+  const navigationType = useNavigationType()
+
+  useEffect(() => {
+    if (hash) {
+      document.getElementById(hash.slice(1))?.scrollIntoView()
+    } else if (navigationType !== 'POP') {
+      window.scrollTo(0, 0)
+    }
+  }, [pathname, hash, navigationType])
+
   return (
     <>
-      <main>
-        <nav className="navbar">
-          <div className="left">
-            <h1 className='left-header'><a href="/">Lawrence Tong</a></h1>
-          </div>
-          <div className="center">
-            <ul>
-              <li><Link to="/">Home</Link></li>
-              <li><Link to="/work">Projects</Link></li>
-              <li><Link to="/research">My Work</Link></li>
-              <li><Link to="/blog">Blog</Link></li>
-              <li><Link to="/contact">Contact</Link></li>
-            </ul>
-          </div>
-          <div className="right">
-
-          </div>
-        </nav>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/work" element={<Work />} />
-          <Route path="/research" element={<Research />} />
-          <Route path="/blog" element={<Blog />} />
-          <Route path="/contact" element={<Contact />} />
-        </Routes>
-      </main>
+      <Menu key={pathname} />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/work" element={<Work />} />
+        <Route path="/work/:slug" element={<Project />} />
+        <Route path="/research" element={<Research />} />
+        <Route path="/blog" element={<Blog />} />
+        <Route path="/blog/:slug" element={<BlogPost />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
       <Analytics />
     </>
   )

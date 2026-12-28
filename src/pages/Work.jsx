@@ -1,36 +1,25 @@
-import ProjectCard from "./ProjectCard"
-import cecosunkImage from '../assets/favicon-light.svg'
-
-const projects = [
-  {
-    name: "TAD Chat",
-    image: null,
-    description: "TAD Chat is a forum made for students to communicate.",
-    link: "https://chat.lawrencetong.dev",
-  },
-  {
-    name: "Titanitron",
-    image: null,
-    description: "A supervised learning model trained to predict survivors of the Titanic's sinking.",
-    link: "https://github.com/btfcookies/titanic-prediction",
-  },
-  {
-    name: "CeCoSUNK",
-    image: cecosunkImage,
-    description: "CeCoSUNK is a browser based mathematically accurate celestial physics simulator.",
-    link: "https://cecosunk.lawrencetong.dev"
-  },
-]
+import ListRow from '../components/ListRow.jsx'
+import projects from '../data/projects.js'
 
 function Work() {
   return (
-    <div className="page">
-      <div className="project-grid">
-        {projects.map((project) => (
-          <ProjectCard key={project.name} {...project} />
+    <main className="page">
+      <header className="page-header">
+        <p className="label-caps fade-up" style={{ animationDelay: '0.05s' }}>Selected Projects</p>
+        <h1 className="page-title fade-up" style={{ animationDelay: '0.1s' }}>Projects</h1>
+      </header>
+      <div className="list">
+        {projects.map((project, index) => (
+          <ListRow
+            key={project.slug}
+            index={index}
+            title={project.name}
+            description={project.description}
+            to={`/work/${project.slug}`}
+          />
         ))}
       </div>
-    </div>
+    </main>
   )
 }
 

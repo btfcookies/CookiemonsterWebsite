@@ -1,6 +1,11 @@
+import { Link, useParams } from 'react-router-dom'
+import NotFound from './NotFound.jsx'
+import blogPosts from '../data/blogPosts.js'
+import { slugify } from '../data/postText.js'
+
 /**
  * @typedef {object} BlogImage
- * @property {string} src     Imported asset (from src/assets/...) or a path under public/ such as "/doge.jpg".
+ * @property {string} src     Imported asset (from src/assets/...) or a path under public/ such as "/doge.png".
  * @property {string} [caption] Text shown under the image. Optional.
  * @property {string} [alt]     Screen-reader text. Falls back to the caption, then to "".
  */
@@ -12,42 +17,43 @@
 function renderWithMath(text) {
   return text.split(/\/\/(.+?)\/\//g).map((part, index) =>
     index % 2 === 1 ? (
-      <span className="blog-post-math" key={index}>{part}</span>
+      <span className="math" key={index}>{part}</span>
     ) : (
       part
     )
   )
 }
 
-/**
- * @param {{ title: string, date: string, text: string, images?: BlogImage[] }} props
- */
-function BlogPost(props) {
-  const { title, date, text, images = [] } = props
+function BlogPost() {
+  const { slug } = useParams()
+  const post = blogPosts.find((entry) => slugify(entry.title) === slug)
+  if (!post) return <NotFound />
+
+  /** @type {{ title: string, date: string, text: string, images?: BlogImage[] }} */
+  const { title, date, text, images = [] } = post
 
   return (
-    <article className="blog-post">
-      <h1 className="blog-post-title"><span className="hash"># </span>{title}</h1>
-      <p className="blog-post-date">{date}</p>
-      <p className="blog-post-text">{renderWithMath(text)}</p>
-      {images.length > 0 && (
-        <div className="blog-post-images">
+    <main className="page is-detail">
+      <article className="article">
+        <Link to="/blog" className="back-link link-underline">← Back to Blog</Link>
+        <header className="article-header">
+          <p className="label-caps">{date}</p>
+          <h1 className="article-title">{title}</h1>
+          <div className="article-rule" />
+        </header>
+        <div className="prose">
+          {text.trim().split(/\n{2,}/).map((paragraph, index) => (
+            <p key={index}>{renderWithMath(paragraph)}</p>
+          ))}
           {images.map((image) => (
-            <figure className="blog-post-figure" key={image.src}>
-              <img
-                className="blog-post-image"
-                src={image.src}
-                alt={image.alt ?? image.caption ?? ""}
-                loading="lazy"
-              />
-              {image.caption && (
-                <figcaption className="blog-post-caption">{image.caption}</figcaption>
-              )}
+            <figure key={image.src}>
+              <img src={image.src} alt={image.alt ?? image.caption ?? ''} loading="lazy" />
+              {image.caption && <figcaption>{image.caption}</figcaption>}
             </figure>
           ))}
         </div>
-      )}
-    </article>
+      </article>
+    </main>
   )
 }
 

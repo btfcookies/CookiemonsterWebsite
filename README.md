@@ -25,7 +25,9 @@ npm run lint     # oxlint
 index.html          entry document
 src/main.jsx        app bootstrap + router
 src/App.jsx         layout and routes
-src/pages/          Home, Work, Blog, Contact, Timeline, ProjectCard
+src/components/     Menu, ListRow, TableOfContents
+src/pages/          Home, Work, Project, Research, Blog, BlogPost, Contact, NotFound
+src/data/           blog posts and projects
 src/assets/         bundled images (imported from components)
 public/             static files served at the site root
 ```
